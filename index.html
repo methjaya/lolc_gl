@@ -21,87 +21,19 @@
         
         /* Smooth transitions for theme switching */
         * { transition: background-color 0.2s ease, border-color 0.2s ease, color 0.1s ease; }
+
+        /* Login Gold Animation */
+        .gold-glow {
+            box-shadow: 0 0 20px rgba(217, 119, 6, 0.3);
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #d97706 0%, #92400e 100%);
+        }
     </style>
 </head>
 <body class="min-h-screen bg-slate-50 dark:bg-slate-950">
-    <div id="app" class="flex flex-col h-screen overflow-hidden">
-        <!-- Top Navigation -->
-        <header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-6 py-3 flex items-center justify-between z-20 shadow-sm">
-            <div class="flex items-center gap-4">
-                <div class="bg-amber-700 text-white p-2 rounded-lg">
-                    <i data-lucide="coins" class="w-6 h-6"></i>
-                </div>
-                <div>
-                    <h1 class="text-xl font-bold text-slate-800 dark:text-white tracking-tight">LOLC Gold Loan</h1>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 font-medium uppercase tracking-wider">Gold Loan Module</p>
-                </div>
-            </div>
-            
-            <div class="flex items-center gap-4">
-                <!-- Theme Toggle Button -->
-                <button onclick="toggleTheme()" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
-                    <i id="theme-icon" data-lucide="moon" class="w-5 h-5"></i>
-                </button>
-
-                <div class="h-8 w-px bg-slate-200 dark:bg-slate-700 hidden md:block mx-2"></div>
-
-                <div class="flex items-center gap-4">
-                    <div class="text-right hidden md:block">
-                        <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">Sahansa Jayawardhana</p>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Project Manager | Branch: Head Office</p>
-                    </div>
-                    <div class="h-10 w-10 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center border border-slate-200 dark:border-slate-700">
-                        <i data-lucide="user" class="text-slate-600 dark:text-slate-300"></i>
-                    </div>
-                </div>
-            </div>
-        </header>
-
-        <div class="flex flex-1 overflow-hidden">
-            <!-- Sidebar -->
-            <aside class="w-64 bg-slate-900 dark:bg-black text-slate-300 hidden lg:flex flex-col shadow-xl z-10 border-r border-white/5">
-                <nav class="flex-1 p-4 space-y-1">
-                    <button onclick="navigate('dashboard')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-800 hover:text-white" id="nav-dashboard">
-                        <i data-lucide="layout-dashboard" class="w-5 h-5"></i> Dashboard
-                    </button>
-                    <div class="pt-4 pb-2 px-4 text-xs font-bold text-slate-500 uppercase">Customer Mgmt</div>
-                    <button onclick="navigate('onboarding')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-800 hover:text-white" id="nav-onboarding">
-                        <i data-lucide="user-plus" class="w-5 h-5"></i> Onboarding
-                    </button>
-                    <button onclick="navigate('drafts')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-800 hover:text-white" id="nav-drafts">
-                        <i data-lucide="file-text" class="w-5 h-5"></i> Draft Records
-                    </button>
-                    
-                    <div class="pt-4 pb-2 px-4 text-xs font-bold text-slate-500 uppercase">Operations</div>
-                    <button onclick="navigate('loan-create')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-800 hover:text-white" id="nav-loan-create">
-                        <i data-lucide="plus-circle" class="w-5 h-5"></i> New Gold Loan
-                    </button>
-                    <button onclick="navigate('inquiry')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-800 hover:text-white" id="nav-inquiry">
-                        <i data-lucide="search" class="w-5 h-5"></i> Facility Inquiry
-                    </button>
-                    <button onclick="navigate('cash-mgmt')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-800 hover:text-white" id="nav-cash-mgmt">
-                        <i data-lucide="wallet" class="w-5 h-5"></i> Cash Management
-                    </button>
-
-                    <div class="pt-4 pb-2 px-4 text-xs font-bold text-slate-500 uppercase">Admin</div>
-                    <button onclick="navigate('market-price')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-800 hover:text-white" id="nav-market-price">
-                        <i data-lucide="trending-up" class="w-5 h-5"></i> Market Price Setup
-                    </button>
-                </nav>
-                <div class="p-4 bg-slate-950 border-t border-slate-800">
-                    <div class="bg-amber-900/20 border border-amber-500/30 rounded-lg p-3">
-                        <p class="text-xs text-amber-500 font-bold mb-1">Live Market Price (24ct)</p>
-                        <p class="text-lg font-bold text-white">LKR 214,500.00</p>
-                        <p class="text-[10px] text-slate-400">Updated: Today, 09:00 AM</p>
-                    </div>
-                </div>
-            </aside>
-
-            <!-- Main Content Area -->
-            <main class="flex-1 overflow-y-auto p-4 md:p-8" id="main-content">
-                <!-- Content injected here -->
-            </main>
-        </div>
+    <div id="app" class="h-screen overflow-hidden">
+        <!-- Content will be dynamically rendered here -->
     </div>
 
     <!-- Modals & Feedback -->
@@ -124,6 +56,7 @@
 
         // State Management
         let currentState = {
+            isLoggedIn: false, // Start at login screen
             view: 'dashboard',
             theme: 'light',
             marketPrice: 214500,
@@ -153,6 +86,7 @@
                 currentState.theme = 'dark';
             }
             updateThemeIcon();
+            render(); // Re-render to maintain theme UI state
         }
 
         function updateThemeIcon() {
@@ -164,14 +98,17 @@
             }
         }
 
+        // Login Logic
+        function handleLogin(e) {
+            if (e) e.preventDefault();
+            currentState.isLoggedIn = true;
+            render();
+            notify('Welcome back, Sahansa Jayawardhana!', 'success');
+        }
+
         // Navigation
         function navigate(view) {
             currentState.view = view;
-            document.querySelectorAll('aside button').forEach(btn => {
-                btn.classList.remove('bg-slate-800', 'text-white');
-            });
-            const activeNav = document.getElementById(`nav-${view}`);
-            if (activeNav) activeNav.classList.add('bg-slate-800', 'text-white');
             render();
         }
 
@@ -187,20 +124,168 @@
             }
         }
 
+        // Main Render Controller
         function render() {
-            const container = document.getElementById('main-content');
-            if (!container) return;
-            
-            switch(currentState.view) {
-                case 'dashboard': container.innerHTML = renderDashboard(); break;
-                case 'onboarding': container.innerHTML = renderOnboarding(); break;
-                case 'loan-create': container.innerHTML = renderLoanCreate(); break;
-                case 'market-price': container.innerHTML = renderMarketPrice(); break;
-                default: container.innerHTML = `<div class="flex items-center justify-center h-full text-slate-400">Section ${currentState.view} Under Construction</div>`;
+            const app = document.getElementById('app');
+            if (!app) return;
+
+            if (!currentState.isLoggedIn) {
+                app.innerHTML = renderLoginScreen();
+            } else {
+                app.innerHTML = renderMainSystem();
+                // After system renders, inject the specific view
+                const mainContent = document.getElementById('main-content');
+                if (mainContent) {
+                    switch(currentState.view) {
+                        case 'dashboard': mainContent.innerHTML = renderDashboard(); break;
+                        case 'onboarding': mainContent.innerHTML = renderOnboarding(); break;
+                        case 'loan-create': mainContent.innerHTML = renderLoanCreate(); break;
+                        case 'market-price': mainContent.innerHTML = renderMarketPrice(); break;
+                        default: mainContent.innerHTML = `<div class="flex items-center justify-center h-full text-slate-400">Section ${currentState.view} Under Construction</div>`;
+                    }
+                }
+                
+                // Set active sidebar button
+                const activeNav = document.getElementById(`nav-${currentState.view}`);
+                if (activeNav) activeNav.classList.add('bg-slate-800', 'text-white');
             }
+            
             safeCreateIcons();
+            updateThemeIcon();
         }
 
+        function renderLoginScreen() {
+            return `
+                <div class="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 transition-colors duration-500 relative overflow-hidden">
+                    <!-- Background Decorative Elements -->
+                    <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-amber-500/10 rounded-full blur-[120px]"></div>
+                    <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-amber-700/10 rounded-full blur-[120px]"></div>
+                    
+                    <div class="max-w-md w-full p-8 relative z-10">
+                        <!-- Theme Toggle in Login -->
+                        <div class="absolute top-0 right-8">
+                             <button onclick="toggleTheme()" class="p-2 rounded-lg bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-colors">
+                                <i id="theme-icon" data-lucide="moon" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+
+                        <div class="text-center mb-10">
+                            <div class="inline-flex items-center justify-center p-4 bg-amber-700 rounded-2xl gold-glow mb-4">
+                                <i data-lucide="coins" class="w-10 h-10 text-white"></i>
+                            </div>
+                            <h1 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">LOLC GOLD LOAN</h1>
+                            <p class="text-slate-500 dark:text-slate-400 font-medium uppercase tracking-widest text-xs mt-2">Facility Management System</p>
+                        </div>
+
+                        <div class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200 dark:border-amber-900/30 rounded-3xl shadow-2xl p-8 gold-glow">
+                            <form onsubmit="handleLogin(event)" class="space-y-6">
+                                <div class="space-y-2">
+                                    <label class="text-xs font-bold text-slate-500 dark:text-amber-500/70 uppercase tracking-widest">Email Address</label>
+                                    <div class="relative">
+                                        <i data-lucide="mail" class="absolute left-3 top-3 w-5 h-5 text-slate-400"></i>
+                                        <input type="email" required placeholder="name@lolc.com" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-10 py-3 text-sm text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500/50 transition-all">
+                                    </div>
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-xs font-bold text-slate-500 dark:text-amber-500/70 uppercase tracking-widest">Password</label>
+                                    <div class="relative">
+                                        <i data-lucide="lock" class="absolute left-3 top-3 w-5 h-5 text-slate-400"></i>
+                                        <input type="password" required placeholder="••••••••" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-10 py-3 text-sm text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500/50 transition-all">
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between text-xs">
+                                    <label class="flex items-center gap-2 text-slate-500 dark:text-slate-400 cursor-pointer">
+                                        <input type="checkbox" class="rounded border-slate-300 text-amber-600"> Remember me
+                                    </label>
+                                    <a href="#" class="text-amber-600 font-bold hover:text-amber-500">Forgot Password?</a>
+                                </div>
+                                <button type="submit" class="w-full py-4 gold-gradient text-white rounded-xl font-bold text-sm uppercase tracking-widest shadow-xl shadow-amber-900/20 hover:scale-[1.02] active:scale-[0.98] transition-all">
+                                    Sign In to System
+                                </button>
+                            </form>
+                        </div>
+                        <p class="text-center mt-8 text-xs text-slate-400 dark:text-slate-500 font-medium">
+                            Authorized Access Only. © 2025 Pacifickode X LOLC
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderMainSystem() {
+            return `
+                <div class="flex flex-col h-screen overflow-hidden">
+                    <header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-6 py-3 flex items-center justify-between z-20 shadow-sm">
+                        <div class="flex items-center gap-4">
+                            <div class="bg-amber-700 text-white p-2 rounded-lg">
+                                <i data-lucide="coins" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h1 class="text-xl font-bold text-slate-800 dark:text-white tracking-tight">LOLC Gold Loan</h1>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium uppercase tracking-wider">Gold Loan Module</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <button onclick="toggleTheme()" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                                <i id="theme-icon" data-lucide="moon" class="w-5 h-5"></i>
+                            </button>
+                            <div class="h-8 w-px bg-slate-200 dark:bg-slate-700 hidden md:block mx-2"></div>
+                            <div class="flex items-center gap-4">
+                                <div class="text-right hidden md:block">
+                                    <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">Sahansa Jayawardhana</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Project Manager | Branch: Head Office</p>
+                                </div>
+                                <div class="h-10 w-10 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center border border-slate-200 dark:border-slate-700">
+                                    <i data-lucide="user" class="text-slate-600 dark:text-slate-300"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </header>
+                    <div class="flex flex-1 overflow-hidden">
+                        <aside class="w-64 bg-slate-900 dark:bg-black text-slate-300 hidden lg:flex flex-col shadow-xl z-10 border-r border-white/5">
+                            <nav class="flex-1 p-4 space-y-1">
+                                <button onclick="navigate('dashboard')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-800 hover:text-white" id="nav-dashboard">
+                                    <i data-lucide="layout-dashboard" class="w-5 h-5"></i> Dashboard
+                                </button>
+                                <div class="pt-4 pb-2 px-4 text-xs font-bold text-slate-500 uppercase">Customer Mgmt</div>
+                                <button onclick="navigate('onboarding')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-800 hover:text-white" id="nav-onboarding">
+                                    <i data-lucide="user-plus" class="w-5 h-5"></i> Onboarding
+                                </button>
+                                <button onclick="navigate('drafts')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-800 hover:text-white" id="nav-drafts">
+                                    <i data-lucide="file-text" class="w-5 h-5"></i> Draft Records
+                                </button>
+                                <div class="pt-4 pb-2 px-4 text-xs font-bold text-slate-500 uppercase">Operations</div>
+                                <button onclick="navigate('loan-create')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-800 hover:text-white" id="nav-loan-create">
+                                    <i data-lucide="plus-circle" class="w-5 h-5"></i> New Gold Loan
+                                </button>
+                                <button onclick="navigate('inquiry')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-800 hover:text-white" id="nav-inquiry">
+                                    <i data-lucide="search" class="w-5 h-5"></i> Facility Inquiry
+                                </button>
+                                <button onclick="navigate('cash-mgmt')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-800 hover:text-white" id="nav-cash-mgmt">
+                                    <i data-lucide="wallet" class="w-5 h-5"></i> Cash Management
+                                </button>
+                                <div class="pt-4 pb-2 px-4 text-xs font-bold text-slate-500 uppercase">Admin</div>
+                                <button onclick="navigate('market-price')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-800 hover:text-white" id="nav-market-price">
+                                    <i data-lucide="trending-up" class="w-5 h-5"></i> Market Price Setup
+                                </button>
+                            </nav>
+                            <div class="p-4 bg-slate-950 border-t border-slate-800">
+                                <div class="bg-amber-900/20 border border-amber-500/30 rounded-lg p-3">
+                                    <p class="text-xs text-amber-500 font-bold mb-1">Live Market Price (24ct)</p>
+                                    <p class="text-lg font-bold text-white">LKR 214,500.00</p>
+                                    <p class="text-[10px] text-slate-400">Updated: Today, 09:00 AM</p>
+                                </div>
+                            </div>
+                        </aside>
+                        <main class="flex-1 overflow-y-auto p-4 md:p-8" id="main-content">
+                            <!-- Injected content goes here -->
+                        </main>
+                    </div>
+                </div>
+            `;
+        }
+
+        // View Renderers
         function renderDashboard() {
             return `
                 <div class="space-y-6">
@@ -354,14 +439,6 @@
             `;
         }
 
-        function renderDetailItem(label, val, id) {
-            return `<div class="space-y-1"><p class="text-[10px] font-bold text-slate-400 uppercase">${label}</p><p class="font-semibold text-slate-700 dark:text-slate-200" ${id ? `id="${id}"` : ''}>${val}</p></div>`;
-        }
-
-        function renderInput(label, placeholder) {
-            return `<div class="space-y-1.5"><label class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">${label}</label><input type="text" class="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200 outline-none" placeholder="${placeholder}"></div>`;
-        }
-
         function renderLoanCreate() {
             return `
                 <div class="max-w-5xl mx-auto space-y-6 pb-20">
@@ -423,10 +500,6 @@
             `;
         }
 
-        function renderSummaryRow(label, id, val, color) {
-            return `<div class="flex justify-between text-sm"><span class="text-slate-400">${label}</span><span ${id ? `id="${id}"` : ''} class="font-bold ${color ? `text-${color}` : ''}">${val}</span></div>`;
-        }
-
         function renderMarketPrice() {
             return `
                 <div class="max-w-4xl mx-auto space-y-6">
@@ -464,7 +537,6 @@
                 return;
             }
 
-            // BYPASS: Perform verification instantly
             btn.innerHTML = 'AML Verified';
             btn.className = 'px-4 bg-green-600 text-white rounded-lg text-sm font-bold';
             
@@ -479,7 +551,6 @@
             if (dob) dob.innerText = '15 May 1990';
             if (gen) gen.innerText = 'Male';
             
-            // Enable the next step button instantly
             const submitBtn = document.getElementById('submit-btn');
             if (submitBtn) {
                 submitBtn.disabled = false;
@@ -499,7 +570,7 @@
             if (!weight || weight <= 0) { notify('Enter a valid weight', 'error'); return; }
             const value = weight * (currentState.marketPrice22ct / 8);
             currentState.articles.push({ type, weight, value });
-            renderLoanCreate();
+            render();
             updateLoanSummary();
         }
 
@@ -517,23 +588,11 @@
                 const el = document.getElementById(id);
                 if (el) el.innerText = `LKR ${valElements[id].toLocaleString(undefined, {minimumFractionDigits: 2})}`;
             }
-            const rowContainer = document.getElementById('article-rows');
-            if (rowContainer) {
-                rowContainer.innerHTML = currentState.articles.map((a, i) => `
-                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
-                        <td class="px-4 py-3 font-medium">${a.type}</td>
-                        <td class="px-4 py-3">${a.weight}g</td>
-                        <td class="px-4 py-3 font-bold text-slate-800 dark:text-slate-100">${a.value.toLocaleString(undefined, {minimumFractionDigits: 2})}</td>
-                        <td class="px-4 py-3 text-right"><button onclick="removeArticle(${i})" class="text-red-400 hover:text-red-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button></td>
-                    </tr>
-                `).join('');
-                safeCreateIcons();
-            }
         }
 
         function removeArticle(index) {
             currentState.articles.splice(index, 1);
-            renderLoanCreate();
+            render();
             updateLoanSummary();
         }
 
@@ -545,8 +604,6 @@
         // Init
         window.onload = () => {
             render();
-            updateThemeIcon();
-            safeCreateIcons();
         };
     </script>
 </body>
