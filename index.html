@@ -22,12 +22,36 @@
         /* Smooth transitions for theme switching */
         * { transition: background-color 0.2s ease, border-color 0.2s ease, color 0.1s ease; }
 
-        /* Login Gold Animation */
+        /* Login Gold Animation & Premium Background */
         .gold-glow {
-            box-shadow: 0 0 20px rgba(217, 119, 6, 0.3);
+            box-shadow: 0 0 25px rgba(217, 119, 6, 0.4);
         }
         .gold-gradient {
             background: linear-gradient(135deg, #d97706 0%, #92400e 100%);
+        }
+        
+        /* Image Background with Gradient Overlay */
+        .login-bg-container {
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1513346940221-6f673d962e97?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .dark .login-card {
+            background: rgba(15, 23, 42, 0.9);
+        }
+
+        @keyframes gradient-flow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
     </style>
 </head>
@@ -91,7 +115,6 @@
                 currentState.theme = 'dark';
             }
             updateThemeIcon();
-            // Re-render to ensure components adapt to the theme class on HTML
             render(); 
         }
 
@@ -160,7 +183,6 @@
                     }
                 }
                 
-                // Highlight active nav item
                 const activeNav = document.getElementById(`nav-${currentState.view}`);
                 if (activeNav) {
                     activeNav.classList.add('bg-slate-800', 'text-white');
@@ -173,48 +195,45 @@
 
         function renderLoginScreen() {
             return `
-                <div class="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 transition-colors duration-500 relative overflow-hidden">
-                    <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-amber-500/10 rounded-full blur-[120px]"></div>
-                    <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-amber-700/10 rounded-full blur-[120px]"></div>
-                    
-                    <div class="max-w-md w-full p-8 relative z-10">
-                        <div class="absolute top-0 right-8">
-                             <button onclick="toggleTheme()" class="p-2 rounded-lg bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-colors">
+                <div class="min-h-screen flex items-center justify-center login-bg-container transition-all duration-700 relative overflow-hidden">
+                    <div class="max-w-md w-full p-6 relative z-10">
+                        <div class="absolute top-0 right-6">
+                             <button onclick="toggleTheme()" class="p-2 rounded-xl bg-white/20 dark:bg-black/40 text-white border border-white/40 backdrop-blur-md transition-all hover:bg-white/30">
                                 <i id="theme-icon" data-lucide="moon" class="w-5 h-5"></i>
                             </button>
                         </div>
 
-                        <div class="text-center mb-10">
-                            <div class="inline-flex items-center justify-center p-4 bg-amber-700 rounded-2xl gold-glow mb-4">
-                                <i data-lucide="coins" class="w-10 h-10 text-white"></i>
+                        <div class="text-center mb-8">
+                            <div class="inline-flex items-center justify-center p-5 bg-white/10 border border-white/20 backdrop-blur-md rounded-3xl shadow-2xl mb-4">
+                                <i data-lucide="coins" class="w-12 h-12 text-amber-400"></i>
                             </div>
-                            <h1 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight uppercase">LOLC GOLD LOAN</h1>
-                            <p class="text-slate-500 dark:text-slate-400 font-medium uppercase tracking-widest text-xs mt-2">Facility Management System</p>
+                            <h1 class="text-4xl font-black text-white tracking-tight uppercase drop-shadow-2xl">LOLC GOLD LOAN</h1>
+                            <p class="text-amber-200/80 font-bold uppercase tracking-widest text-[11px] mt-2">Facility Management System v2.1</p>
                         </div>
 
-                        <div class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200 dark:border-amber-900/30 rounded-3xl shadow-2xl p-8 gold-glow">
+                        <div class="login-card border border-white/30 rounded-[2.5rem] shadow-2xl p-10 gold-glow transition-all duration-300">
                             <form onsubmit="handleLogin(event)" class="space-y-6">
                                 <div class="space-y-2">
-                                    <label class="text-xs font-bold text-slate-500 dark:text-amber-500/70 uppercase tracking-widest">Email Address</label>
+                                    <label class="text-[10px] font-bold text-slate-500 dark:text-amber-500 uppercase tracking-widest ml-1">Corporate Email Address</label>
                                     <div class="relative">
-                                        <i data-lucide="mail" class="absolute left-3 top-3 w-5 h-5 text-slate-400"></i>
-                                        <input type="email" required placeholder="name@lolc.com" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-10 py-3 text-sm text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500/50 transition-all">
+                                        <i data-lucide="mail" class="absolute left-4 top-3.5 w-5 h-5 text-slate-400"></i>
+                                        <input type="email" required placeholder="name@lolc.com" class="w-full bg-white/50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-2xl px-12 py-3.5 text-sm text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-all">
                                     </div>
                                 </div>
                                 <div class="space-y-2">
-                                    <label class="text-xs font-bold text-slate-500 dark:text-amber-500/70 uppercase tracking-widest">Password</label>
+                                    <label class="text-[10px] font-bold text-slate-500 dark:text-amber-500 uppercase tracking-widest ml-1">Access Password</label>
                                     <div class="relative">
-                                        <i data-lucide="lock" class="absolute left-3 top-3 w-5 h-5 text-slate-400"></i>
-                                        <input type="password" required placeholder="••••••••" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-10 py-3 text-sm text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500/50 transition-all">
+                                        <i data-lucide="lock" class="absolute left-4 top-3.5 w-5 h-5 text-slate-400"></i>
+                                        <input type="password" required placeholder="••••••••" class="w-full bg-white/50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-2xl px-12 py-3.5 text-sm text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-all">
                                     </div>
                                 </div>
-                                <button type="submit" class="w-full py-4 gold-gradient text-white rounded-xl font-bold text-sm uppercase tracking-widest shadow-xl shadow-amber-900/20 hover:scale-[1.02] active:scale-[0.98] transition-all">
-                                    Sign In to System
+                                <button type="submit" class="w-full py-4 bg-amber-600 hover:bg-amber-700 text-white rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl shadow-amber-900/40 hover:scale-[1.02] active:scale-[0.98] transition-all mt-4 border border-amber-500/50">
+                                    Secure Login
                                 </button>
                             </form>
                         </div>
-                        <p class="text-center mt-8 text-xs text-slate-400 dark:text-slate-500 font-medium italic">
-                            Authorized Access Only. © 2025 Pacifickode X LOLC
+                        <p class="text-center mt-10 text-[10px] text-white/60 font-semibold italic tracking-wide">
+                            Authorized LOLC Staff Only. Secured by Pacifickode.
                         </p>
                     </div>
                 </div>
@@ -283,7 +302,7 @@
                             </div>
                         </aside>
                         <main class="flex-1 overflow-y-auto p-4 md:p-8" id="main-content">
-                            <!-- Content Injected Here -->
+                            <!-- Injected content goes here -->
                         </main>
                     </div>
                 </div>
@@ -538,22 +557,17 @@
             const m = document.getElementById('middle-name')?.value || '';
             const l = document.getElementById('last-name')?.value || '';
             
-            // Update state
             currentState.onboardingData.firstName = f;
             currentState.onboardingData.middleName = m;
             currentState.onboardingData.lastName = l;
 
-            // Full Name Construction
             const full = [f, m, l].filter(Boolean).join(' ');
             currentState.onboardingData.fullName = full;
             
-            // Name with Initials Construction
-            // John Colou Cena -> J. C. Cena
             const initialsPart = [f, m].filter(Boolean).map(n => n[0].toUpperCase() + '.').join(' ');
             const initialsFinal = initialsPart ? `${initialsPart} ${l}` : l;
             currentState.onboardingData.initialsName = initialsFinal;
 
-            // Manual DOM update for responsiveness without full re-render
             const fullInput = document.getElementById('full-name-input');
             const initialsInput = document.getElementById('initials-name-input');
             if (fullInput) fullInput.value = full;
@@ -570,8 +584,6 @@
             }
 
             currentState.onboardingData.nic = nicInput.value;
-
-            // Bypass simulation
             btn.innerHTML = 'AML Verified';
             btn.className = 'px-4 bg-green-600 text-white rounded-lg text-xs font-bold transition-all';
             
@@ -605,8 +617,6 @@
             if (!weight || weight <= 0) { notify('Enter a valid weight', 'error'); return; }
             
             const value = weight * (currentState.marketPrice22ct / 8);
-            
-            // Capture data from state
             const customerFull = currentState.onboardingData.fullName || 'Walk-in Customer';
             const customerInitials = currentState.onboardingData.initialsName || 'W.I.C';
 
@@ -619,7 +629,6 @@
             });
 
             updateLoanSummary();
-            
             weightEl.value = '';
             notify('Article added to facility', 'success');
         }
@@ -680,7 +689,6 @@
             navigate('dashboard');
         }
 
-        // Initialize App
         window.onload = () => {
             render();
         };
