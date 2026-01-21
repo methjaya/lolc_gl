@@ -64,7 +64,11 @@
             onboardingData: {
                 step: 1,
                 nic: '',
+                firstName: '',
+                middleName: '',
+                lastName: '',
                 fullName: '',
+                initialsName: '',
                 amlStatus: 'pending',
                 pep: 'NO'
             },
@@ -139,7 +143,10 @@
                     switch(currentState.view) {
                         case 'dashboard': mainContent.innerHTML = renderDashboard(); break;
                         case 'onboarding': mainContent.innerHTML = renderOnboarding(); break;
-                        case 'loan-create': mainContent.innerHTML = renderLoanCreate(); break;
+                        case 'loan-create': 
+                            mainContent.innerHTML = renderLoanCreate(); 
+                            updateLoanSummary(); // Ensure table matches state on render
+                            break;
                         case 'market-price': mainContent.innerHTML = renderMarketPrice(); break;
                         default: mainContent.innerHTML = `<div class="flex items-center justify-center h-full text-slate-400">Section ${currentState.view} Under Construction</div>`;
                     }
@@ -410,7 +417,7 @@
                                     <div class="space-y-1.5">
                                         <label class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">NIC Number *</label>
                                         <div class="flex gap-2">
-                                            <input type="text" id="nic-input" class="flex-1 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200 outline-none">
+                                            <input type="text" id="nic-input" value="${currentState.onboardingData.nic}" class="flex-1 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-amber-500/20">
                                             <button onclick="handleAMLCheck()" class="px-4 bg-slate-900 dark:bg-amber-700 text-white rounded-lg text-sm font-bold transition-colors" id="aml-btn">Check AML</button>
                                         </div>
                                     </div>
@@ -426,23 +433,30 @@
                             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                                 <div class="space-y-1.5">
                                     <label class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">First Name *</label>
-                                    <input type="text" id="first-name" oninput="updateAutoFullName()" class="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-amber-500/20" placeholder="Enter First Name">
+                                    <input type="text" id="first-name" value="${currentState.onboardingData.firstName}" oninput="updateAutoFullName()" class="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-amber-500/20" placeholder="Enter First Name">
                                 </div>
                                 <div class="space-y-1.5">
                                     <label class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Middle Name</label>
-                                    <input type="text" id="middle-name" oninput="updateAutoFullName()" class="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-amber-500/20" placeholder="Enter Middle Name">
+                                    <input type="text" id="middle-name" value="${currentState.onboardingData.middleName}" oninput="updateAutoFullName()" class="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-amber-500/20" placeholder="Enter Middle Name">
                                 </div>
                                 <div class="space-y-1.5">
                                     <label class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Last Name *</label>
-                                    <input type="text" id="last-name" oninput="updateAutoFullName()" class="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-amber-500/20" placeholder="Enter Last Name">
+                                    <input type="text" id="last-name" value="${currentState.onboardingData.lastName}" oninput="updateAutoFullName()" class="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-amber-500/20" placeholder="Enter Last Name">
                                 </div>
                             </div>
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div class="space-y-1.5">
                                     <label class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Full Name (Auto-Generated)</label>
-                                    <input type="text" id="full-name-input" readonly class="w-full bg-slate-100 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-500 dark:text-slate-300 outline-none italic" placeholder="Generated automatically...">
+                                    <input type="text" id="full-name-input" value="${currentState.onboardingData.fullName}" readonly class="w-full bg-slate-100 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-500 dark:text-slate-300 outline-none italic" placeholder="Generated automatically...">
                                 </div>
+                                <div class="space-y-1.5">
+                                    <label class="text-xs font-bold text-slate-500 dark:text-amber-500 uppercase">Name with Initials</label>
+                                    <input type="text" id="initials-name-input" value="${currentState.onboardingData.initialsName}" readonly class="w-full bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-900/30 rounded-lg px-4 py-2.5 text-sm text-amber-700 dark:text-amber-400 outline-none font-bold" placeholder="e.g. J. C. Cena">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 ${renderInput('Contact Number *', '07x xxxxxxx')}
                             </div>
                         </div>
@@ -457,14 +471,6 @@
                     </div>
                 </div>
             `;
-        }
-
-        function renderDetailItem(label, val, id) {
-            return `<div class="space-y-1"><p class="text-[10px] font-bold text-slate-400 uppercase">${label}</p><p class="font-semibold text-slate-700 dark:text-slate-200" ${id ? `id="${id}"` : ''}>${val}</p></div>`;
-        }
-
-        function renderInput(label, placeholder) {
-            return `<div class="space-y-1.5"><label class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">${label}</label><input type="text" class="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200 outline-none" placeholder="${placeholder}"></div>`;
         }
 
         function renderLoanCreate() {
@@ -497,10 +503,16 @@
                                 <div class="border dark:border-slate-800 rounded-xl overflow-hidden">
                                     <table class="w-full text-left text-sm">
                                         <thead class="bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-bold text-xs">
-                                            <tr><th class="px-4 py-3">Description</th><th class="px-4 py-3">Gross (g)</th><th class="px-4 py-3">Value (LKR)</th><th class="px-4 py-3"></th></tr>
+                                            <tr>
+                                                <th class="px-4 py-3">Description</th>
+                                                <th class="px-4 py-3">Gross (g)</th>
+                                                <th class="px-4 py-3">Value (LKR)</th>
+                                                <th class="px-4 py-3">Customer (Initials)</th>
+                                                <th class="px-4 py-3"></th>
+                                            </tr>
                                         </thead>
                                         <tbody id="article-rows" class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
-                                            ${currentState.articles.length === 0 ? '<tr><td colspan="4" class="px-4 py-8 text-center text-slate-400 italic">No articles added yet</td></tr>' : ''}
+                                            <!-- Dynamic Rows -->
                                         </tbody>
                                     </table>
                                 </div>
@@ -564,11 +576,27 @@
             const f = document.getElementById('first-name')?.value || '';
             const m = document.getElementById('middle-name')?.value || '';
             const l = document.getElementById('last-name')?.value || '';
+            
+            // Save to state
+            currentState.onboardingData.firstName = f;
+            currentState.onboardingData.middleName = m;
+            currentState.onboardingData.lastName = l;
+
+            // Full Name Logic
             const full = [f, m, l].filter(Boolean).join(' ');
+            currentState.onboardingData.fullName = full;
+            
+            // Name with Initials Logic
+            // If f="John", m="Colou", l="Cena" -> "J. C. Cena"
+            const initialsPart = [f, m].filter(Boolean).map(n => n[0].toUpperCase() + '.').join(' ');
+            const initialsFinal = initialsPart ? `${initialsPart} ${l}` : l;
+            currentState.onboardingData.initialsName = initialsFinal;
+
+            // Update DOM
             const fullInput = document.getElementById('full-name-input');
-            if (fullInput) {
-                fullInput.value = full;
-            }
+            const initialsInput = document.getElementById('initials-name-input');
+            if (fullInput) fullInput.value = full;
+            if (initialsInput) initialsInput.value = initialsFinal;
         }
 
         function handleAMLCheck() {
@@ -579,6 +607,9 @@
                 notify('Please enter a NIC number first', 'error');
                 return;
             }
+
+            // Sync state
+            currentState.onboardingData.nic = nicInput.value;
 
             btn.innerHTML = 'AML Verified';
             btn.className = 'px-4 bg-green-600 text-white rounded-lg text-sm font-bold';
@@ -611,31 +642,69 @@
             const type = typeEl.value;
             const weight = parseFloat(weightEl.value);
             if (!weight || weight <= 0) { notify('Enter a valid weight', 'error'); return; }
+            
             const value = weight * (currentState.marketPrice22ct / 8);
-            currentState.articles.push({ type, weight, value });
-            render();
+            
+            // Capture current onboarding names for the article row
+            const customerInitials = currentState.onboardingData.initialsName || 'Walk-in Customer';
+
+            currentState.articles.push({ 
+                type, 
+                weight, 
+                value,
+                customerInitials
+            });
+
             updateLoanSummary();
+            
+            // Clear inputs
+            weightEl.value = '';
+            notify('Article added to loan list', 'success');
         }
 
         function updateLoanSummary() {
             let totalVal = 0;
             currentState.articles.forEach(a => totalVal += a.value);
+            
             const maxGrant = totalVal * 0.75;
             const finalDisburse = maxGrant - 500;
+            
             const valElements = {
                 'assessed-val': totalVal,
                 'max-grant': maxGrant,
                 'final-disburse': finalDisburse > 0 ? finalDisburse : 0
             };
+            
             for (let id in valElements) {
                 const el = document.getElementById(id);
                 if (el) el.innerText = `LKR ${valElements[id].toLocaleString(undefined, {minimumFractionDigits: 2})}`;
+            }
+
+            const rowContainer = document.getElementById('article-rows');
+            if (rowContainer) {
+                if (currentState.articles.length === 0) {
+                    rowContainer.innerHTML = '<tr><td colspan="5" class="px-4 py-8 text-center text-slate-400 italic">No articles added yet</td></tr>';
+                } else {
+                    rowContainer.innerHTML = currentState.articles.map((a, i) => `
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                            <td class="px-4 py-3 font-medium">${a.type}</td>
+                            <td class="px-4 py-3">${a.weight}g</td>
+                            <td class="px-4 py-3 font-bold text-slate-800 dark:text-slate-100">${a.value.toLocaleString(undefined, {minimumFractionDigits: 2})}</td>
+                            <td class="px-4 py-3 text-slate-500 italic text-xs">${a.customerInitials}</td>
+                            <td class="px-4 py-3 text-right">
+                                <button onclick="removeArticle(${i})" class="text-red-400 hover:text-red-600 transition-colors">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+                safeCreateIcons();
             }
         }
 
         function removeArticle(index) {
             currentState.articles.splice(index, 1);
-            render();
             updateLoanSummary();
         }
 
