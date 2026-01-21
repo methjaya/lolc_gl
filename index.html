@@ -421,8 +421,28 @@
                                 ${renderDetailItem('Gender', 'Pending NIC...', 'gender-val')}
                                 ${renderDetailItem('AML Status', '<span id="aml-badge" class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-slate-200 dark:bg-slate-700 text-slate-500 dark:text-slate-400">Not Verified</span>', null)}
                             </div>
+
+                            <!-- Name Detail Section -->
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <div class="space-y-1.5">
+                                    <label class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">First Name *</label>
+                                    <input type="text" id="first-name" oninput="updateAutoFullName()" class="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-amber-500/20" placeholder="Enter First Name">
+                                </div>
+                                <div class="space-y-1.5">
+                                    <label class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Middle Name</label>
+                                    <input type="text" id="middle-name" oninput="updateAutoFullName()" class="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-amber-500/20" placeholder="Enter Middle Name">
+                                </div>
+                                <div class="space-y-1.5">
+                                    <label class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Last Name *</label>
+                                    <input type="text" id="last-name" oninput="updateAutoFullName()" class="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-amber-500/20" placeholder="Enter Last Name">
+                                </div>
+                            </div>
+
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                ${renderInput('Full Name *', 'As per NIC')}
+                                <div class="space-y-1.5">
+                                    <label class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Full Name (Auto-Generated)</label>
+                                    <input type="text" id="full-name-input" readonly class="w-full bg-slate-100 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-500 dark:text-slate-300 outline-none italic" placeholder="Generated automatically...">
+                                </div>
                                 ${renderInput('Contact Number *', '07x xxxxxxx')}
                             </div>
                         </div>
@@ -437,6 +457,14 @@
                     </div>
                 </div>
             `;
+        }
+
+        function renderDetailItem(label, val, id) {
+            return `<div class="space-y-1"><p class="text-[10px] font-bold text-slate-400 uppercase">${label}</p><p class="font-semibold text-slate-700 dark:text-slate-200" ${id ? `id="${id}"` : ''}>${val}</p></div>`;
+        }
+
+        function renderInput(label, placeholder) {
+            return `<div class="space-y-1.5"><label class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">${label}</label><input type="text" class="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200 outline-none" placeholder="${placeholder}"></div>`;
         }
 
         function renderLoanCreate() {
@@ -500,6 +528,10 @@
             `;
         }
 
+        function renderSummaryRow(label, id, val, color) {
+            return `<div class="flex justify-between text-sm"><span class="text-slate-400">${label}</span><span ${id ? `id="${id}"` : ''} class="font-bold ${color ? `text-${color}` : ''}">${val}</span></div>`;
+        }
+
         function renderMarketPrice() {
             return `
                 <div class="max-w-4xl mx-auto space-y-6">
@@ -528,6 +560,17 @@
         }
 
         // Logic Functions
+        function updateAutoFullName() {
+            const f = document.getElementById('first-name')?.value || '';
+            const m = document.getElementById('middle-name')?.value || '';
+            const l = document.getElementById('last-name')?.value || '';
+            const full = [f, m, l].filter(Boolean).join(' ');
+            const fullInput = document.getElementById('full-name-input');
+            if (fullInput) {
+                fullInput.value = full;
+            }
+        }
+
         function handleAMLCheck() {
             const btn = document.getElementById('aml-btn');
             const nicInput = document.getElementById('nic-input');
